@@ -503,8 +503,13 @@
       var submitBtn = form.querySelector('button[type=submit]');
       var submitLabel = submitBtn.querySelector('.btn-label') || submitBtn;
       submitBtn.disabled = true; submitLabel.textContent = d.sending;
+      // Reply-To on the notification email = the PoC email (Web3Forms only defaults
+      // Reply-To from a field named `email`, which this form lacks).
+      var fd = new FormData(form);
+      var replyTo = String(fd.get('poc_email') || '').trim();
+      if (replyTo) fd.set('replyto', replyTo);
       try {
-        var res = await fetch('https://api.web3forms.com/submit', { method: 'POST', headers: { 'Accept': 'application/json' }, body: new FormData(form) });
+        var res = await fetch('https://api.web3forms.com/submit', { method: 'POST', headers: { 'Accept': 'application/json' }, body: fd });
         var json = await res.json();
         if (json.success) showSuccess();
         else showError(json.message || d.msgGeneric);

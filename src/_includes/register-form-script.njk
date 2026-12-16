@@ -57,11 +57,17 @@
       submitBtn.disabled = true;
       submitLabel.textContent = d.sending;
 
+      // Reply-To on the notification email = the first member's email (Web3Forms
+      // only defaults Reply-To from a field named `email`, which this form lacks).
+      var fd = new FormData(form);
+      var replyTo = String(fd.get('member1_email') || '').trim();
+      if (replyTo) fd.set('replyto', replyTo);
+
       try {
         var res = await fetch('https://api.web3forms.com/submit', {
           method: 'POST',
           headers: { 'Accept': 'application/json' },
-          body: new FormData(form)
+          body: fd
         });
         var json = await res.json();
         if (json.success) {

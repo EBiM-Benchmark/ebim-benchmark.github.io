@@ -2496,6 +2496,11 @@
           out.append(el.name, el.value);
         }
       });
+      // Reply-To on the notification email = the respondent's email, when given
+      // (b10_email is disabled, so absent, while hidden; Web3Forms only defaults
+      // Reply-To from a field named `email`).
+      var replyTo = String(out.get('b10_email') || '').trim();
+      if (replyTo) out.set('replyto', replyTo);
       return out;
     }
 
