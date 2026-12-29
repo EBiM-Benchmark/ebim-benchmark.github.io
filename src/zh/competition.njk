@@ -423,13 +423,15 @@ i18nKey: competition
       面向真实世界具身双臂操作的全球协同基准
     </p>
 
-    <div class="subhero-actions">
+    <div class="subhero-actions">{% endraw %}{%- if site.teamRegistration == "closed" %}
+      <a href="results.html" class="btn btn-primary">最终结果</a>
+{%- else %}{% raw %}
       <a href="register.html" class="btn btn-primary">
         <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16" aria-hidden="true">
           <path d="M15.854.146a.5.5 0 0 1 .11.54l-5.819 14.547a.75.75 0 0 1-1.329.124l-3.178-4.995L.643 7.184a.75.75 0 0 1 .124-1.33L15.314.037a.5.5 0 0 1 .54.11Z"/>
         </svg>
         报名
-      </a>
+      </a>{% endraw %}{%- endif %}{% raw %}
       <a href="#get-benchmark" class="btn btn-outline">获取代码</a>
     </div>
   </div>
@@ -1232,14 +1234,17 @@ i18nKey: competition
       所有提交截止时间均以 <strong>Anywhere on Earth（AoE，UTC&minus;12）</strong> 为准。台架测试窗口按各测试点<strong>当地时间</strong>执行，不适用 AoE。第二阶段台架测试仅面向从 8 月 24 日仿真结果中晋级的团队。对时间安排有疑问？<a href="contact.html">联系我们 &rarr;</a>
     </p>
 
-    <div class="cfp-actions fade-in">
+    <div class="cfp-actions fade-in">{% endraw %}{%- if site.teamRegistration == "closed" %}
+      <a href="results.html" class="btn btn-primary">最终结果</a>
+      <span class="cfp-submit-note">2026 年竞赛报名已截止</span>
+{%- else %}{% raw %}
       <a href="register.html" class="btn btn-primary">
         <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16" aria-hidden="true">
           <path d="M15.854.146a.5.5 0 0 1 .11.54l-5.819 14.547a.75.75 0 0 1-1.329.124l-3.178-4.995L.643 7.184a.75.75 0 0 1 .124-1.33L15.314.037a.5.5 0 0 1 .54.11Z"/>
         </svg>
         报名
       </a>
-      <span class="cfp-submit-note">报名已开放</span>
+      <span class="cfp-submit-note">报名已开放</span>{% endraw %}{%- endif %}{% raw %}
     </div>
 
     <div class="cfp-contact fade-in">
@@ -1596,7 +1601,7 @@ i18nKey: competition
     <div>
       <h3>在寻找研讨会日程？</h3>
       <p>
-        EBiM 倡议的第三阶段是为期半天的研讨会（地点与日期待定），包含特邀报告、圆桌讨论与竞赛颁奖。
+        EBiM 倡议的第三阶段是为期半天的研讨会（地点与日期待定），包含特邀报告、圆桌讨论与海报展示。
       </p>
     </div>
     <a href="workshop.html" class="btn">
