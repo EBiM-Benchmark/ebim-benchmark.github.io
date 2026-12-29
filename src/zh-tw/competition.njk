@@ -423,13 +423,15 @@ i18nKey: competition
       針對真實世界具身雙臂操作的全球協同基準
     </p>
 
-    <div class="subhero-actions">
+    <div class="subhero-actions">{% endraw %}{%- if site.teamRegistration == "closed" %}
+      <a href="results.html" class="btn btn-primary">最終結果</a>
+{%- else %}{% raw %}
       <a href="register.html" class="btn btn-primary">
         <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16" aria-hidden="true">
           <path d="M15.854.146a.5.5 0 0 1 .11.54l-5.819 14.547a.75.75 0 0 1-1.329.124l-3.178-4.995L.643 7.184a.75.75 0 0 1 .124-1.33L15.314.037a.5.5 0 0 1 .54.11Z"/>
         </svg>
         報名
-      </a>
+      </a>{% endraw %}{%- endif %}{% raw %}
       <a href="#get-benchmark" class="btn btn-outline">取得程式碼</a>
     </div>
   </div>
@@ -1232,14 +1234,17 @@ i18nKey: competition
       所有繳交截止時間均以 <strong>Anywhere on Earth（AoE，UTC&minus;12）</strong> 為準。現場實作測試時段依各測試平台的<strong>當地時間</strong>進行，不適用 AoE。第二階段的現場實作測試僅開放給依 8 月 24 日模擬結果晉級的隊伍。對時程有疑問嗎？<a href="contact.html">聯絡我們 &rarr;</a>
     </p>
 
-    <div class="cfp-actions fade-in">
+    <div class="cfp-actions fade-in">{% endraw %}{%- if site.teamRegistration == "closed" %}
+      <a href="results.html" class="btn btn-primary">最終結果</a>
+      <span class="cfp-submit-note">2026 年競賽報名已截止</span>
+{%- else %}{% raw %}
       <a href="register.html" class="btn btn-primary">
         <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16" aria-hidden="true">
           <path d="M15.854.146a.5.5 0 0 1 .11.54l-5.819 14.547a.75.75 0 0 1-1.329.124l-3.178-4.995L.643 7.184a.75.75 0 0 1 .124-1.33L15.314.037a.5.5 0 0 1 .54.11Z"/>
         </svg>
         報名
       </a>
-      <span class="cfp-submit-note">報名已開放</span>
+      <span class="cfp-submit-note">報名已開放</span>{% endraw %}{%- endif %}{% raw %}
     </div>
 
     <div class="cfp-contact fade-in">
@@ -1596,7 +1601,7 @@ i18nKey: competition
     <div>
       <h3>在找研討會議程嗎？</h3>
       <p>
-        EBiM 倡議的第三階段是為期半天的研討會（地點與日期待定），包含邀請演講、座談與競賽頒獎。
+        EBiM 倡議的第三階段是為期半天的研討會（地點與日期待定），包含邀請演講、座談與海報發表。
       </p>
     </div>
     <a href="workshop.html" class="btn">

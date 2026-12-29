@@ -171,6 +171,13 @@
     .resource-details .rd-list code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: .8em; background: var(--bg-light); border: 1px solid var(--border); border-radius: 4px; padding: .05rem .3rem; word-break: break-all; }
     .resource-details .rd-note { font-size: .82rem; color: var(--text-muted); font-style: italic; margin: .4rem 0 0; }
     .china-note-block { margin-top: .55rem; }
+
+    /* Closed panel (shown while the form's site.json flag is "closed"; same look as the Open Day pages) */
+    .closed-panel { max-width: 760px; margin: 0 auto; background: var(--bg-white); border: 1px solid var(--border); border-radius: 16px; padding: 2.5rem 2.25rem; box-shadow: var(--card-shadow); text-align: center; }
+    .closed-panel-icon { width: 64px; height: 64px; margin: 0 auto 1.25rem; border-radius: 50%; background: rgba(100,116,139,.12); border: 1px solid rgba(100,116,139,.35); color: var(--text-muted); display: flex; align-items: center; justify-content: center; }
+    .closed-panel h2 { font-size: 1.25rem; font-weight: 800; color: var(--text-dark); margin-bottom: .6rem; }
+    .closed-panel p { color: var(--text-mid); font-size: .98rem; line-height: 1.65; max-width: 460px; margin: 0 auto; }
+    .closed-panel a { color: var(--accent-dark); font-weight: 600; }
   </style>
 
 </head>
@@ -253,142 +260,23 @@
     </div>
     <div class="breadcrumb" aria-label="Breadcrumb"><span class="breadcrumb-current">Compute Resources</span></div>
     <h1 class="subhero-title">Compute-Resource Application</h1>
-    <p class="subhero-subtitle">For registered teams only. Resources are provisioned on a rolling basis — access details are emailed within 3–5 working days, so apply early. Each resource may only be used within its stated window.</p>
+    <p class="subhero-subtitle">Compute resources for teams in the EBiM Benchmark Competition 2026.</p>
   </div>
 </section>
 
 <section id="compute">
   <div class="container">
 
-    <h2 class="section-title" style="text-align:center;">Available resources</h2>
-    <div class="compute-resources fade-in">
-
-      <!-- Google Cloud — Phase I CLOSED -->
-      <div class="resource-card">
-        <h3>Google Cloud — Nvidia GPUs <span class="status-badge closed">Phase I allocation closed</span></h3>
-        <p>The <strong>Phase I Google Cloud allocation has closed.</strong> Teams that received a Phase I grant were issued up to <strong>US$6,000</strong> each. A further Google Cloud allocation will be available in <strong>Phase II</strong> — amount, window, and whether re-application is required are still being confirmed, and details will follow here. You can register interest using the form below. Credits apply to any GPU in Google Cloud's <a href="https://docs.cloud.google.com/compute/docs/regions-zones/gpu-regions-zones" target="_blank" rel="noopener">GPU regions &amp; zones list</a>; estimate cost with the <a href="https://cloud.google.com/products/calculator" target="_blank" rel="noopener">Google Cloud Pricing Calculator</a>.</p>
-        <details class="resource-details">
-          <summary>Which GPUs can I use?</summary>
-          <p class="rd-tier-label">Ready out of the box — no quota request needed:</p>
-          <ul class="rd-list">
-            <li>V100 — up to 8 (any listed region)</li>
-            <li>T4 — up to 8</li>
-            <li>T4 VWS — up to 4</li>
-            <li>L4 — up to 16</li>
-            <li>L4 VWS — up to 16</li>
-            <li>A100 40GB — up to 16 (confirmed)</li>
-          </ul>
-          <p class="rd-tier-label">Tested, but blocked by default quota — you'd need a quota increase that may not clear within a short usage window (not recommended):</p>
-          <ul class="rd-list">
-            <li>A100 80GB — request the per-SKU quota <code>NVIDIA-A100-80GB-GPUS-per-project-region</code></li>
-            <li>RTX PRO 6000 (compute) — request the family quota <code>gpu_family=NVIDIA_RTX_PRO_6000</code></li>
-            <li>RTX PRO 6000 VWS — request the family quota <code>gpu_family=NVIDIA_RTX_PRO_6000_VWS_GPUS</code></li>
-            <li>H100 (on-demand), H100 MEGA, B200, H200 — request the matching <code>gpu_family</code> quota; very likely needs Google Cloud account-team involvement</li>
-          </ul>
-          <p class="rd-note">Any other GPU on the list may require a quota application that might not be approved — with a short usage window, we don't recommend pursuing those.</p>
-        </details>
-        <p class="china-note-block"><span class="china-note">Note for mainland-China-based teams:</span> Google Cloud is generally unreachable from mainland China without a VPN (the Great Firewall blocks Google sign-in and API domains), so mainland-China-based teams should rely on the mainland-China-accessible options below.</p>
+    <div class="closed-panel fade-in">
+      <div class="closed-panel-icon" aria-hidden="true">
+        <svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" fill="none" viewBox="0 0 24 24"
+             stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+        </svg>
       </div>
-
-      <!-- Computational Freedom — OPEN -->
-      <div class="resource-card">
-        <h3>Computational Freedom — RTX 4090 / L40S <span class="status-badge open">Open for applications</span></h3>
-        <p>Choose one: 40 hrs Nvidia RTX 4090, or 25 hrs Nvidia L40S, with a ready-to-use environment. <strong>Mainland-China-based teams only.</strong> Open for applications throughout the competition.<br>
-        <span class="china-note">Access requirements:</span> the RTX 4090 servers are reachable only from a mainland-China IP address, and registration for both the 4090 and the L40S requires a mainland-China phone number.</p>
-      </div>
-
-      <!-- AMD MI300X — OPEN -->
-      <div class="resource-card">
-        <h3>AMD Instinct MI300X <span class="status-badge open">Open for applications</span></h3>
-        <p>A shared 8× MI300X server, hosted in <strong>Taipei</strong> and accessible from mainland China. Each GPU carries <strong>192 GB of HBM3</strong> — its standout strength for memory-bound work, letting you fit models and batches that won't fit on a smaller card. As a rough, workload-dependent reference, an MI300X is broadly comparable to an Nvidia H200 on many tasks — stronger on memory-bound and FP32/FP64 work, behind on CUDA-optimized inference throughput and latency (<a href="https://www.spheron.network/blog/amd-mi300x-vs-nvidia-h200/" target="_blank" rel="noopener">MI300X vs H200 comparison</a>). General training/dev compute on a ROCm environment. All teams. Usage window: 1 Jul 2026 to 31 Aug 2026, 00:00 Taipei time.<br>
-        Rules (updated 27 Jul 2026): each team gets its own account, with data isolated from other teams. Environments are fixed at 2× MI300X — single-GPU environments aren't available. Each account carries a 48-hour quota, shown as "GPU Hours" on the platform dashboard; when it runs out the environment can no longer be started, though your files and environment are kept. Quotas are renewed by rotation between teams — email organizers@ebim-benchmark.org to request your next turn, and the same account is reset to 48 hours with nothing deleted and nothing to migrate. Access is IP-restricted: send us the public IP addresses you'll connect from before your first session, and again whenever they change. Capacity is shared, so environment starts are first-come, first-served. Keep datasets, source code, and checkpoints under project/data, and keep an initialization script that can rebuild your environment from scratch — don't rely on the running environment as your only copy.</p>
-      </div>
-
+      <h2>Compute-resource applications for the 2026 competition are closed.</h2>
+      <p>If your team received compute resources and has a question, please <a href="contact.html">get in touch</a>.</p>
     </div>
-
-    <p class="apply-note fade-in">Select the resource(s) you're applying for below. Computational Freedom is limited to mainland-China-based teams; eligibility is verified during provisioning.</p>
-
-    <div class="reg-card fade-in">
-      <form id="computeForm" action="https://api.web3forms.com/submit" method="POST"
-            data-msg-generic="Something went wrong. Please try again."
-            data-msg-network="Network error — please try again later."
-            data-msg-resources="Please select at least one resource."
-            data-msg-cfone="For Computational Freedom, choose just one option — RTX 4090 or L40S."
-            data-sending="Submitting…" data-submit-label="Submit Application">
-        <div class="reg-form">
-
-          <div class="form-field">
-            <label class="form-label" for="team_name">Team name <span class="req" aria-hidden="true">*</span>
-              <span class="form-label-note">must match your registration</span></label>
-            <input class="form-input" type="text" id="team_name" name="team_name" maxlength="120" required pattern="[A-Za-z0-9 .,'&amp;\(\)\/\+\-]+" title="Use English (Latin) letters, numbers, and basic punctuation only — the team name is shown publicly." />
-          </div>
-
-          <div class="form-field">
-            <label class="form-label" for="poc_email">Point-of-contact email <span class="req" aria-hidden="true">*</span>
-              <span class="form-label-note">must match your registration</span></label>
-            <input class="form-input" type="email" id="poc_email" name="poc_email" maxlength="200" required />
-          </div>
-
-          <fieldset class="form-field">
-            <legend class="form-label">Which resource(s) are you applying for? <span class="req" aria-hidden="true">*</span></legend>
-            <div class="reg-checks">
-              <label class="reg-check"><input type="checkbox" name="resources" value="Google Cloud — Nvidia GPUs (up to $1000)" /> <span>Google Cloud — Nvidia GPUs (Phase I closed; register interest for the Phase II allocation)</span></label>
-              <label class="reg-check"><input type="checkbox" name="resources" value="Computational Freedom — 40h RTX 4090" /> <span>Computational Freedom — 40 hrs RTX 4090 (mainland-China-based teams)</span></label>
-              <label class="reg-check"><input type="checkbox" name="resources" value="Computational Freedom — 25h L40S" /> <span>Computational Freedom — 25 hrs L40S (mainland-China-based teams)</span></label>
-              <label class="reg-check"><input type="checkbox" name="resources" value="AMD Instinct MI300X — shared 8x MI300X" /> <span>AMD Instinct MI300X — shared 8× MI300X (all teams; to 31 Aug 2026, 00:00 Taipei time)</span></label>
-            </div>
-            <span class="form-label-note">Computational Freedom: choose one of the two (RTX 4090 or L40S), and only mainland-China-based teams are eligible.</span>
-          </fieldset>
-
-          <div class="form-field">
-            <label class="form-label" for="redemption_email">Email to receive redemption details
-              <span class="form-label-note">(optional — defaults to your PoC email; change if a different technical contact should receive it)</span></label>
-            <input class="form-input" type="email" id="redemption_email" name="redemption_email" maxlength="200" />
-          </div>
-
-          <div class="form-field">
-            <label class="form-label" for="intended_use">Intended use / estimated needs <span class="form-label-note">(optional)</span></label>
-            <textarea class="form-textarea" id="intended_use" name="intended_use" rows="4" maxlength="2000" placeholder="e.g. which GPUs and roughly how many GPU-hours"></textarea>
-          </div>
-
-          <div class="form-field">
-            <label class="reg-check"><input type="checkbox" name="acknowledge" value="yes" required />
-              <span>I understand provisioning takes 3–5 working days, I should apply early, each resource may only be used within its stated window, and — for Google Cloud — I must estimate my cost with the pricing calculator and keep total usage within the credit limit stated in my grant. <span class="req" aria-hidden="true">*</span></span></label>
-          </div>
-          <div class="form-field">
-            <label class="reg-check"><input type="checkbox" name="consent" value="agreed" required />
-              <span>I agree this information is used only to organize the EBiM Benchmark, is processed via Web3Forms, and will not be sold, shared, or added to any mailing list. <span class="req" aria-hidden="true">*</span></span></label>
-          </div>
-
-          <!-- Hidden Web3Forms fields (dedicated compute key) -->
-          <input type="hidden" name="access_key" value="a76ed745-3ee2-4694-bab6-eb7ede98cc8e" />
-          <input type="hidden" name="from_name" value="EBiM Benchmark — Compute Application" />
-          <input type="hidden" name="subject" value="[COMPUTE] New compute-resource application" />
-          <input type="hidden" name="redirect" value="https://ebim-benchmark.github.io/compute-success.html" />
-          <input type="checkbox" name="botcheck" style="display:none" tabindex="-1" autocomplete="off" aria-hidden="true" />
-
-          <div id="formError" class="form-error" role="alert" hidden>
-            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
-            <span id="formErrorText">Something went wrong. Please try again.</span>
-          </div>
-
-          <button type="submit" class="btn btn-submit"><span class="btn-label">Submit Application</span></button>
-
-          <noscript><p style="text-align:center;font-size:.85rem;color:#b91c1c;margin-top:1rem;">JavaScript is required to submit this form. If you can't enable it, email <a href="mailto:organizers@ebim-benchmark.org">organizers@ebim-benchmark.org</a>.</p></noscript>
-        </div>
-      </form>
-
-      <div id="formSuccess" class="form-success" role="status" hidden>
-        <div class="form-success-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div>
-        <h2>Application received</h2>
-        <p>If your team and resources check out, you'll receive redemption details by email within 3–5 working days.</p>
-        <a href="index.html" class="btn btn-submit" style="max-width:240px;margin:0 auto;">Back to Home</a>
-      </div>
-
-    </div>
-
-    <p class="reg-privacy fade-in" style="max-width:760px;margin:1.5rem auto 0;text-align:center;font-size:.82rem;color:var(--text-muted);">We use your information only to organize the EBiM Benchmark. We don't sell or share it, and won't add you to any mailing list. Submissions are processed by Web3Forms.</p>
-
   </div>
 </section>
 </main>
@@ -473,55 +361,6 @@
 </button>
 
 <script src="js/main.js" defer></script>
-
-<!-- Compute-application form: AJAX submission (honeypot only; unlisted page). -->
-<script>
-  (function () {
-    'use strict';
-    var form = document.querySelector('#computeForm');
-    if (!form) return;
-    var errorBox = document.querySelector('#formError');
-    var errorText = document.querySelector('#formErrorText');
-    var successEl = document.querySelector('#formSuccess');
-    var d = form.dataset;
-
-    function showError(msg) { errorText.textContent = msg || d.msgGeneric; errorBox.hidden = false; errorBox.scrollIntoView({ block: 'center' }); }
-    function showSuccess() { form.hidden = true; successEl.hidden = false; successEl.scrollIntoView({ block: 'center' }); }
-
-    form.addEventListener('submit', async function (e) {
-      e.preventDefault();
-      errorBox.hidden = true;
-      // Require at least one resource; allow at most one Computational Freedom tier.
-      var picked = Array.prototype.slice.call(form.querySelectorAll('input[name="resources"]:checked'));
-      if (picked.length === 0) { showError(d.msgResources); return; }
-      var cfPicked = picked.filter(function (c) { return c.value.indexOf('Computational Freedom') === 0; });
-      if (cfPicked.length > 1) { showError(d.msgCfone); return; }
-      // "Email to receive redemption details" is optional — default it to the PoC email when left blank.
-      var redemption = form.querySelector('#redemption_email');
-      var poc = form.querySelector('#poc_email');
-      if (redemption && poc && !redemption.value.trim()) redemption.value = poc.value.trim();
-      var submitBtn = form.querySelector('button[type=submit]');
-      var submitLabel = submitBtn.querySelector('.btn-label') || submitBtn;
-      submitBtn.disabled = true; submitLabel.textContent = d.sending;
-      // Reply-To on the notification email = the PoC email (Web3Forms only defaults
-      // Reply-To from a field named `email`, which this form lacks).
-      var fd = new FormData(form);
-      var replyTo = String(fd.get('poc_email') || '').trim();
-      if (replyTo) fd.set('replyto', replyTo);
-      try {
-        var res = await fetch('https://api.web3forms.com/submit', { method: 'POST', headers: { 'Accept': 'application/json' }, body: fd });
-        var json = await res.json();
-        if (json.success) showSuccess();
-        else showError(json.message || d.msgGeneric);
-      } catch (err) {
-        showError(d.msgNetwork);
-      } finally {
-        submitBtn.disabled = false; submitLabel.textContent = d.submitLabel;
-      }
-    });
-  })();
-</script>
-
 
 </body>
 </html>
