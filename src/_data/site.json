@@ -35,6 +35,8 @@
   "teamRegistration": "closed",
   "_commentComputeApplications": "State of the unlisted compute-resource application on src/compute-apply.njk (EN + /zh/ + /zh-tw/): 'open' renders the resource cards and the form; 'closed' renders a closed panel only and drops the form handler. The cards hold the 2026 offers, so update them before reopening. The FAQ answers on compute are NOT gated. At 'closed' the compute-success pages are unreachable: keep them.",
   "computeApplications": "closed",
+  "_commentSubmissions": "State of the Submission section on src/competition.njk (EN + /zh/ + /zh-tw/): 'open' renders the GitHub issue-form button and its note; 'closed' renders a link to the final results and a closed note, and keeps the requirements visible. To reopen: set 'open', update the year in the closed-state copy, and review by hand the FAQ answer on how submissions are evaluated, which is NOT gated. Rebuild and re-baseline competition.html (plus faq.html if edited).",
+  "submissions": "closed",
   "_commentGsc": "Additive, order-independent list of Google Search Console HTML-tag verification tokens — one per verifying owner. Rendered as Google site-verification <meta> tags (by src/_includes/layouts/base.njk) on pages whose front matter sets siteVerification: true (currently index, competition, workshop). Add a token to register a new owner; never remove an existing one or you un-verify that owner.",
   "googleSiteVerification": [
     "-6Ks2ufYwQEMK_F0Erqoj6Fbw5qLqbhbwywmAgTgJJA",
